@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 36 100% 98%;
+  --foreground: 224 28% 13%;
+  --card: 0 0% 100%;
+  --card-foreground: 224 28% 13%;
+  --primary: 221 83% 9%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 39 96% 82%;
+  --secondary-foreground: 22 84% 14%;
+  --muted: 35 48% 95%;
+  --muted-foreground: 220 9% 41%;
+  --accent: 24 96% 58%;
+  --accent-foreground: 220 20% 10%;
+  --border: 35 36% 88%;
+  --input: 35 36% 88%;
+  --ring: 24 96% 58%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  a {
+    @apply text-inherit no-underline;
+  }
+}
+
+@layer components {
+  .museum-room {
+    perspective: 1400px;
+  }
+
+  .museum-room__shell {
+    position: relative;
+    min-height: 620px;
+    overflow: hidden;
+    border-radius: 32px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 248, 238, 0.86)),
+      linear-gradient(135deg, rgba(254, 215, 170, 0.4), rgba(125, 211, 252, 0.2));
+    transform-style: preserve-3d;
+  }
+
+  .museum-room__back-wall {
+    position: absolute;
+    inset: 0;
+    border-radius: 32px;
+    background:
+      radial-gradient(circle at top, rgba(251, 146, 60, 0.2), transparent 32%),
+      linear-gradient(180deg, #fffaf3, #f8efe3 72%);
+    transform: translateZ(-120px);
+  }
+
+  .museum-room__floor {
+    position: absolute;
+    bottom: -10%;
+    left: -10%;
+    right: -10%;
+    height: 52%;
+    background:
+      linear-gradient(180deg, rgba(148, 163, 184, 0.15), rgba(15, 23, 42, 0.08)),
+      repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.45) 0 36px,
+        rgba(226, 232, 240, 0.55) 36px 72px
+      );
+    transform: rotateX(80deg) translateZ(-160px);
+    transform-origin: bottom;
+  }
+
+  .museum-room__grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 16px;
+    padding: 24px;
+  }
+
+  @media (min-width: 768px) {
+    .museum-room__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: 180px;
+      padding: 36px;
+    }
+  }
+}
